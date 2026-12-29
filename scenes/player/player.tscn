@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player_controller"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/fisherman/fisherman.glb" id="2_fisherman"]
+[ext_resource type="Script" path="res://scripts/player/player_camera.gd" id="3_player_camera"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.32
+height = 1.65
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interaction"]
+radius = 4.0
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_player_controller")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Fisherman" parent="Visual" instance=ExtResource("2_fisherman")]
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.825, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="CameraTarget" type="Marker3D" parent="."]
+position = Vector3(0, 1.25, 0)
+
+[node name="CameraRig" type="Node3D" parent="."]
+top_level = true
+script = ExtResource("3_player_camera")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+position = Vector3(0, 0, 4.6)
+current = true
+fov = 50.0
+
+[node name="InteractionArea" type="Area3D" parent="."]
+position = Vector3(0, 0.9, 0)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
+shape = SubResource("SphereShape3D_interaction")
+
+[node name="InteractionPrompt" type="Label3D" parent="."]
+position = Vector3(0, 2.05, 0)
+visible = false
+text = "Presioná E para subir"
+billboard = 1
+font_size = 32
+outline_size = 8
