@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/boat/fishingboat3dmodel.glb" id="4_fishing_boat"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hull"]
-size = Vector3(1.8, 0.7, 3.8)
+size = Vector3(2.9, 1.2, 7.0)
 
 [node name="Boat" type="CharacterBody3D"]
 script = ExtResource("1_controller")
@@ -20,20 +20,23 @@ turn_speed = 1.45
 script = ExtResource("2_visual_motion")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0, 0)
+position = Vector3(0, 0.72, 0)
 shape = SubResource("BoxShape3D_hull")
 
 [node name="FishingBoatModel" parent="Visual" instance=ExtResource("4_fishing_boat")]
-position = Vector3(0, -0.18, 0)
+position = Vector3(0, 1.8, 0)
 rotation_degrees = Vector3(0, 180, 0)
-scale = Vector3(4.7, 3.8, 3.8)
+scale = Vector3(8.0, 3.0, 7.0)
+
+[node name="BoardingPosition" type="Marker3D" parent="."]
+position = Vector3(0, 1.4, 0)
 
 [node name="CameraPivot" type="Node3D" parent="."]
 top_level = true
 script = ExtResource("3_camera_follow")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot"]
-position = Vector3(0, 5, 14)
-rotation_degrees = Vector3(-10, 0, 0)
+position = Vector3(0, 5.5, 11)
+rotation_degrees = Vector3(-20, 0, 0)
 current = true
 fov = 50.0
